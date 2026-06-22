@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayât — Les signes du jour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0E2A1E;
+    --bg-dawn:#1C4A35;
+    --accent-gold:#C9A646;
+    --accent-gold-soft:#E0C878;
+    --text-light:#F2EFDD;
+    --text-muted:#8FB39B;
+    --line-faint:rgba(242,239,221,0.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, var(--bg-dawn) 0%, var(--bg-deep) 55%);
+    color:var(--text-light);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+  }
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  header.site{
+    padding:64px 24px 32px;
+    text-align:center;
+  }
+  .site-mark{
+    font-family:'Amiri', serif;
+    font-size:15px;
+    letter-spacing:0.08em;
+    color:var(--accent-gold-soft);
+    margin-bottom:10px;
+  }
+  h1.site-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(28px,5vw,42px);
+    margin:0 0 8px;
+    letter-spacing:0.01em;
+  }
+  .site-sub{
+    color:var(--text-muted);
+    font-size:15px;
+    max-width:440px;
+    margin:0 auto;
+  }
+
+  /* Today's card */
+  .today{
+    padding:8px 24px 56px;
+  }
+  .today-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+    border:1px solid var(--line-faint);
+    border-radius:18px;
+    padding:48px 36px;
+    text-align:center;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:18px;
+  }
+  .theme-tag{
+    display:inline-block;
+    font-family:'Fraunces', serif;
+    font-size:14px;
+    color:var(--accent-gold-soft);
+    border:1px solid rgba(212,162,76,0.35);
+    border-radius:100px;
+    padding:5px 16px;
+    margin-bottom:28px;
+  }
+  .arabic{
+    font-family:'Amiri', serif;
+    font-size:clamp(24px,4.2vw,32px);
+    line-height:1.9;
+    direction:rtl;
+    margin:0 0 26px;
+  }
+
+  /* Signature: horizon divider with rising sun */
+  .horizon{
+    position:relative;
+    width:100%;
+    height:34px;
+    margin:8px 0 30px;
+  }
+  .horizon-line{
+    position:absolute;
+    top:50%;
+    left:0; right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--accent-gold) 50%, transparent);
+    opacity:0.55;
+  }
+  .horizon-sun{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--accent-gold-soft);
+    box-shadow:0 0 16px 4px rgba(212,162,76,0.55);
+    transform:translate(-50%,-50%) translateY(0);
+    animation:rise 2.6s cubic-bezier(.22,.61,.36,1) 1 both;
+  }
+  @keyframes rise{
+    0%{ transform:translate(-50%,-50%) translateY(16px); opacity:0;}
+    60%{ opacity:1;}
+    100%{ transform:translate(-50%,-50%) translateY(0); opacity:1;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .horizon-sun{ animation:none; }
+  }
+
+  .translation{
+    font-family:'Fraunces', serif;
+    font-size:clamp(18px,2.6vw,21px);
+    font-weight:400;
+    color:var(--text-light);
+    max-width:560px;
+    margin:0 auto 14px;
+  }
+  .reference{
+    color:var(--accent-gold-soft);
+    font-size:13px;
+    letter-spacing:0.04em;
+    margin-bottom:32px;
+  }
+  .reflection{
+    text-align:left;
+    color:var(--text-muted);
+    font-size:16px;
+    border-top:1px solid var(--line-faint);
+    padding-top:28px;
+    margin-top:8px;
+  }
+  .reflection p{margin:0;}
+
+  /* Archive */
+  .archive{padding:8px 24px 80px;}
+  .archive h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:20px;
+    color:var(--text-light);
+    margin:0 0 18px;
+  }
+  .archive-list{display:flex; flex-direction:column; gap:1px;}
+  .archive-item{
+    background:transparent;
+    border:none;
+    border-top:1px solid var(--line-faint);
+    color:var(--text-light);
+    text-align:left;
+    width:100%;
+    padding:18px 4px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    font-family:inherit;
+  }
+  .archive-item:last-child{border-bottom:1px solid var(--line-faint);}
+  .archive-item .a-theme{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+  }
+  .archive-item .a-date{
+    font-size:12px;
+    color:var(--text-muted);
+    white-space:nowrap;
+  }
+  .archive-detail{
+    display:none;
+    padding:0 4px 26px;
+    border-bottom:1px solid var(--line-faint);
+  }
+  .archive-detail.open{display:block;}
+  .archive-detail .arabic{font-size:20px; margin-bottom:16px;}
+  .archive-detail .translation{font-size:16px; text-align:left; margin:0 0 8px;}
+  .archive-detail .reference{margin-bottom:16px;}
+  .archive-detail .reflection{font-size:14.5px; border-top:none; padding-top:0; margin-top:0;}
+
+  footer{
+    text-align:center;
+    padding:32px 24px 64px;
+    color:var(--text-muted);
+    font-size:12.5px;
+  }
+  footer a{color:var(--accent-gold-soft); text-decoration:none;}
+
+  .empty{
+    text-align:center;
+    color:var(--text-muted);
+    padding:40px 0;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-mark">آيَات</div>
+  <h1 class="site-title">Ayât — les signes du jour</h1>
+  <p class="site-sub">Chaque jour, un verset et une réflexion sur ce que la création révèle.</p>
+</header>
+
+<main class="wrap">
+  <section class="today" id="today-section"></section>
+
+  <section class="archive" id="archive-section">
+    <h2>Méditations précédentes</h2>
+    <div class="archive-list" id="archive-list"></div>
+  </section>
+</main>
+
+<footer>
+  Contenu généré quotidiennement avec assistance IA — pensez à vérifier les versets auprès d'une traduction du Coran validée par un savant.<br>
+  <span id="footer-count"></span>
+</footer>
+
+<script>
+async function loadPublications(){
+  try{
+    const res = await fetch('data/publications.json', {cache:'no-store'});
+    const data = await res.json();
+    return data.sort((a,b)=> new Date(b.date) - new Date(a.date));
+  }catch(e){
+    console.error('Impossible de charger les publications :', e);
+    return [];
+  }
+}
+
+function formatDate(iso){
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+}
+
+function renderToday(pub){
+  const section = document.getElementById('today-section');
+  if(!pub){
+    section.innerHTML = '<p class="empty">Aucune méditation disponible pour le moment.</p>';
+    return;
+  }
+  section.innerHTML = `
+    <div class="today-card">
+      <div class="eyebrow">Méditation du ${formatDate(pub.date)}</div>
+      <div class="theme-tag">${pub.theme}</div>
+      <div class="arabic">${pub.arabic}</div>
+      <div class="horizon">
+        <div class="horizon-line"></div>
+        <div class="horizon-sun"></div>
+      </div>
+      <p class="translation">« ${pub.traduction_fr} »</p>
+      <p class="reference">${pub.reference}</p>
+      <div class="reflection"><p>${pub.reflexion_fr}</p></div>
+    </div>
+  `;
+}
+
+function renderArchive(pubs){
+  const list = document.getElementById('archive-list');
+  if(pubs.length === 0){
+    list.innerHTML = '<p class="empty">Rien à afficher encore.</p>';
+    return;
+  }
+  list.innerHTML = pubs.map((pub, i) => `
+    <button class="archive-item" data-idx="${i}">
+      <span class="a-theme">${pub.theme}</span>
+      <span class="a-date">${formatDate(pub.date)}</span>
+    </button>
+    <div class="archive-detail" id="detail-${i}">
+      <div class="arabic">${pub.arabic}</div>
+      <p class="translation">« ${pub.traduction_fr} »</p>
+      <p class="reference">${pub.reference}</p>
+      <div class="reflection"><p>${pub.reflexion_fr}</p></div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.archive-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const detail = document.getElementById('detail-' + btn.dataset.idx);
+      detail.classList.toggle('open');
+    });
+  });
+}
+
+(async function init(){
+  const pubs = await loadPublications();
+  const todayIso = new Date().toISOString().slice(0,10);
+
+  // "Today" = most recent publication whose date is <= today
+  const eligible = pubs.filter(p => p.date <= todayIso);
+  const todayPub = eligible[0] || pubs[0] || null;
+  const rest = pubs.filter(p => p !== todayPub);
+
+  renderToday(todayPub);
+  renderArchive(rest);
+
+  document.getElementById('footer-count').textContent =
+    pubs.length > 0 ? `${pubs.length} méditation${pubs.length>1?'s':''} publiée${pubs.length>1?'s':''} au total.` : '';
+})();
+</script>
+
+</body>
+</html>
