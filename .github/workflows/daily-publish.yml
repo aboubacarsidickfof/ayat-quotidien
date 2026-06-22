@@ -1,0 +1,35 @@
+name: Publication quotidienne
+
+on:
+  schedule:
+    # 05:30 UTC ≈ 06:30-07:30 heure de Paris (selon heure d'été/hiver), proche de l'aube
+    - cron: "30 5 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Générer la méditation du jour
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node generate.js
+
+      - name: Publier le changement
+        run: |
+          git config user.name "ayat-bot"
+          git config user.email "ayat-bot@users.noreply.github.com"
+          git add data/publications.json
+          git diff --quiet --cached || git commit -m "Méditation du jour"
+          git push
